@@ -1,26 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" type="image/jpeg" href="assets/profile1.png">  ← เพิ่มตรงนี้
+    <link rel="icon" type="image/png" href="assets/profile1.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08090f">
     <title>Palm | FiveM Developer & Designer</title>
     <meta name="description"
         content="โพรไฟล์ของ ปาล์ม FiveM Developer ผู้เชี่ยวชาญด้านการพัฒนาระบบเซิร์ฟเวอร์ และการออกแบบประสบการณ์ผู้ใช้ที่ทันสมัย">
-
 
     <meta property="og:title" content="Palm | Portfolio">
     <meta property="og:description" content="ร่วมสำรวจผลงานและทักษะทางเทคนิคของ ปาล์ม FiveM Developer">
     <meta property="og:type" content="website">
 
-
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link
-        href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap"
         rel="stylesheet">
 
+    <script>document.documentElement.classList.add('js');</script>
 
     <script type="application/ld+json">
     {
@@ -39,35 +39,61 @@
 
 <body>
 
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <div class="hud" aria-hidden="true"><i></i><span>SCROLL</span><b id="hud-read">0%</b></div>
+    <div class="toast" role="status" aria-live="polite"></div>
+
     <nav>
         <div class="container">
-            <a href="#" class="logo">
+            <a href="#home" class="logo">
                 <img src="assets/profile.jpg" alt="Palm Profile" class="logo-img">
-                <span class="logo-text">PALM.</span>
+                <span class="logo-text">PALM<span class="logo-dot">.</span></span>
             </a>
             <ul class="nav-links">
+                <span class="nav-pill" aria-hidden="true"></span>
                 <li><a href="#home">หน้าแรก</a></li>
                 <li><a href="#about">เกี่ยวกับผม</a></li>
-                <li><a href="#abilities">ความสามารถ / ทักษะ</a></li>
+                <li><a href="#abilities">ความสามารถ</a></li>
                 <li><a href="#skills">สกิล</a></li>
+                <li><a href="#contact" class="nav-cta">ติดต่อ</a></li>
             </ul>
+            <button class="nav-toggle" type="button" aria-label="เปิดเมนู" aria-expanded="false">
+                <span></span>
+                <span></span>
+            </button>
         </div>
     </nav>
 
+    <div class="nav-panel" aria-hidden="true">
+        <a href="#home">หน้าแรก</a>
+        <a href="#about">เกี่ยวกับผม</a>
+        <a href="#abilities">ความสามารถ</a>
+        <a href="#skills">สกิล</a>
+        <a href="#contact">ติดต่อ</a>
+    </div>
+
     <section id="home" class="hero">
-        <div class="floating-shapes">
+        <div class="hero-spot" aria-hidden="true"></div>
+        <div class="floating-shapes" aria-hidden="true">
             <div class="shape shape-1"></div>
             <div class="shape shape-2"></div>
             <div class="shape shape-3"></div>
         </div>
         <div class="container hero-content">
             <div class="hero-text">
-                <span class="hero-tagline">สวัสดีครับ ผมชื่อ</span>
-                <h1 class="hero-title">
-                    ปาล์ม หรือ นายวิทยา จุมเอ้ย อายุ 18 ปี<br>
-                    <span class="hero-accent"><span id="typed-text"></span></span>
-                </h1>
-                <p class="hero-subtitle">ผู้เชี่ยวชาญด้านการพัฒนา และแก้ไขระบบเซิร์ฟเวอร์ FiveM Roplay, 4King, Training และอื่นๆ</p>
+                <span class="hero-tagline"><i class="fas fa-circle"></i> FiveM Developer · อายุ 18</span>
+                <h1 class="hero-title">ปาล์ม</h1>
+                <p class="hero-name">นาย วิทยา จุมเอ้ย</p>
+                <p class="hero-role" aria-label="บทบาท">
+                    <span id="typed-text"></span>
+                </p>
+                <p class="hero-subtitle">ผู้เชี่ยวชาญด้านการพัฒนา และแก้ไขระบบเซิร์ฟเวอร์ FiveM Roleplay, 4King, Training และอื่นๆ</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#abilities">ดูความสามารถ <i class="fas fa-arrow-right"></i></a>
+                    <a class="btn btn-ghost" href="#contact">ติดต่อผม</a>
+                </div>
                 <div class="hero-stats">
                     <div class="stat-card">
                         <span class="stat-number">3+</span>
@@ -78,40 +104,63 @@
                         <span class="stat-label">โปรเจกต์ที่สำเร็จ</span>
                     </div>
                     <div class="stat-card" id="visitor-card">
-                        <span class="stat-number" id="visitor-count"><i class="fas fa-spinner fa-spin" style="font-size: 1.5rem;"></i></span>
+                        <span class="stat-number" id="visitor-count"><i class="fas fa-spinner fa-spin"></i></span>
                         <span class="stat-label">ผู้เข้าชมเว็บไซต์</span>
                     </div>
                 </div>
             </div>
             <div class="hero-image">
-                <div class="hero-glow"></div>
-                <img src="assets/profile.jpg" alt="Palm Portrait">
+                <div class="orbit" aria-hidden="true"></div>
+                <div class="hero-glow" aria-hidden="true"></div>
+                <div class="photo-tilt">
+                    <img src="assets/profile.jpg" alt="ภาพปาล์ม">
+                    <span class="photo-badge">FIVEM</span>
+                </div>
             </div>
         </div>
+        <a class="scroll-cue" href="#about">
+            <span>เลื่อนดู</span>
+            <i class="fas fa-chevron-down"></i>
+        </a>
     </section>
+
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+            <span>FiveM</span><span>Lua</span><span>Roleplay</span><span>JavaScript</span><span>PHP</span><span>Python</span><span>4King</span><span>Training</span><span>HTML</span><span>CSS</span>
+            <span>FiveM</span><span>Lua</span><span>Roleplay</span><span>JavaScript</span><span>PHP</span><span>Python</span><span>4King</span><span>Training</span><span>HTML</span><span>CSS</span>
+        </div>
+    </div>
 
     <section id="about" class="section">
         <div class="container">
-            <h2 class="section-title">เกี่ยวกับผม</h2>
-            <div class="glass about-card" style="padding: 50px; margin-top: 20px;">
-                <div class="about-icon" style="flex-shrink: 0;">
-                    <div
-                        style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: #fff; box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);">
+            <header class="section-head reveal">
+                <span class="kicker">01 — Profile</span>
+                <h2 class="section-title">เกี่ยวกับผม</h2>
+            </header>
+            <div class="about-layout">
+                <aside class="about-plate reveal">
+                    <div class="about-icon">
+                        <span class="spin-ring" aria-hidden="true"></span>
                         <i class="fas fa-user-astronaut"></i>
                     </div>
-                </div>
-                <div class="about-content">
-                    <p style="font-size: 1.3rem; color: var(--text-muted); line-height: 1.8; margin: 0;">
-                        สวัสดีครับผมชื่อ <span class="highlight">ปาล์ม </span>อายุ 18 ปี ผมคือ <span class="highlight">FiveM
-                            Developer</span> ที่มีประสบการณ์ในการพัฒนาและแก้ไขระบบเซิร์ฟเวอร์
-                        มีความสามารถในการแก้ไขสคริปต์ทั่วไป เชื่อมต่อระบบต่าง ๆ <span
-                            class="highlight">ภายในเซิร์ฟเวอร์</span>
-                        และดูแลระบบให้ทำงานได้อย่าง <span class="highlight">เสถียรและมีประสิทธิภาพสูงสุด</span>
-                        นอกจากนี้ผมยัง <span class="highlight">มีความรับผิดชอบในการดูแลระบบ</span>
-                        <span class="highlight">สามารถแก้ไขปัญหาเฉพาะหน้าได้ดี</span>
-                        และพร้อมที่จะ <span class="highlight">เรียนรู้และพัฒนาทักษะใหม่ ๆ</span> อยู่เสมอ
-                        และอยากได้ประสบการณ์ในการทำงาน มากกว่านี้ครับ
-                    </p>
+                    <div>
+                        <p class="about-plate-name">ปาล์ม</p>
+                        <p class="about-plate-meta">วิทยา จุมเอ้ย · 18 ปี</p>
+                    </div>
+                    <ul class="about-tags">
+                        <li>FiveM</li>
+                        <li>Lua</li>
+                        <li>Server</li>
+                    </ul>
+                </aside>
+                <div class="about-card reveal">
+                    <p class="about-lead">สวัสดีครับ ผมชื่อ <span class="highlight">ปาล์ม</span> อายุ 18 ปี ผมคือ <span class="highlight">FiveM Developer</span> ที่พัฒนาและแก้ไขระบบเซิร์ฟเวอร์</p>
+                    <ul class="about-points">
+                        <li><i class="fas fa-code"></i><span>แก้ไขสคริปต์ทั่วไป และเชื่อมระบบต่าง ๆ ภายในเซิร์ฟเวอร์</span></li>
+                        <li><i class="fas fa-shield-alt"></i><span>ดูแลระบบให้เสถียร มีประสิทธิภาพ และรับผิดชอบงานที่ได้รับ</span></li>
+                        <li><i class="fas fa-bolt"></i><span>แก้ปัญหาเฉพาะหน้าได้ และพร้อมเรียนรู้ทักษะใหม่เสมอ</span></li>
+                    </ul>
+                    <p class="about-note">อยากได้ประสบการณ์ในการทำงานมากกว่านี้ครับ</p>
                 </div>
             </div>
         </div>
@@ -119,94 +168,101 @@
 
     <section id="abilities" class="section">
         <div class="container">
-            <h2 class="section-title">ความสามารถ / ทักษะ</h2>
-            <div class="abilities-list glass" style="padding: 50px;">
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
-                    <div
-                        style="display: flex; align-items: flex-start; gap: 15px; font-size: 1.15rem; color: var(--text-main);">
-                        <i class="fas fa-bolt" style="color: var(--secondary); margin-top: 5px;"></i>
-                        <span>การทำงานที่รวดเร็ว</span>
-                    </div>
-                    <div
-                        style="display: flex; align-items: flex-start; gap: 15px; font-size: 1.15rem; color: var(--text-main);">
-                        <i class="fas fa-check-circle" style="color: var(--secondary); margin-top: 5px;"></i>
-                        <span>แก้ไขปัญหาเฉพาะหน้าได้</span>
-                    </div>
-                    <div
-                        style="display: flex; align-items: flex-start; gap: 15px; font-size: 1.15rem; color: var(--text-main);">
-                        <i class="fas fa-users-cog" style="color: var(--secondary); margin-top: 5px;"></i>
-                        <span>ช่วยดูแลหน้าบ้านได้</span>
-                    </div>
-                    <div
-                        style="display: flex; align-items: flex-start; gap: 15px; font-size: 1.15rem; color: var(--text-main);">
-                        <i class="fas fa-server" style="color: var(--secondary); margin-top: 5px;"></i>
-                        <span>ปรับแต่งและแก้ไขระบบภายในเซิร์ฟเวอร์ต่าง ๆ</span>
-                    </div>
-                    <div
-                        style="display: flex; align-items: flex-start; gap: 15px; font-size: 1.15rem; color: var(--text-main);">
-                        <i class="fas fa-code-branch" style="color: var(--secondary); margin-top: 5px;"></i>
-                        <span>เชื่อมระบบสคริปต์ต่าง ๆ ให้ทำงานร่วมกันได้</span>
-                    </div>
-                    <div
-                        style="display: flex; align-items: flex-start; gap: 15px; font-size: 1.15rem; color: var(--text-main);">
-                        <i class="fas fa-tachometer-alt" style="color: var(--secondary); margin-top: 5px;"></i>
-                        <span>ปรับปรุงประสิทธิภาพเซิร์ฟเวอร์</span>
-                    </div>
-                </div>
+            <header class="section-head reveal">
+                <span class="kicker">02 — Craft</span>
+                <h2 class="section-title">ความสามารถ / ทักษะ</h2>
+            </header>
+            <div class="abilities-grid">
+                <article class="ability ability-wide reveal">
+                    <span class="ability-ghost" aria-hidden="true">01</span>
+                    <span class="ability-no">01</span>
+                    <i class="fas fa-bolt"></i>
+                    <h3>การทำงานที่รวดเร็ว</h3>
+                </article>
+                <article class="ability reveal">
+                    <span class="ability-ghost" aria-hidden="true">02</span>
+                    <span class="ability-no">02</span>
+                    <i class="fas fa-check-circle"></i>
+                    <h3>แก้ไขปัญหาเฉพาะหน้าได้</h3>
+                </article>
+                <article class="ability reveal">
+                    <span class="ability-ghost" aria-hidden="true">03</span>
+                    <span class="ability-no">03</span>
+                    <i class="fas fa-users-cog"></i>
+                    <h3>ช่วยดูแลหน้าบ้านได้</h3>
+                </article>
+                <article class="ability ability-wide reveal">
+                    <span class="ability-ghost" aria-hidden="true">04</span>
+                    <span class="ability-no">04</span>
+                    <i class="fas fa-server"></i>
+                    <h3>ปรับแต่งและแก้ไขระบบภายในเซิร์ฟเวอร์ต่าง ๆ</h3>
+                </article>
+                <article class="ability ability-wide reveal">
+                    <span class="ability-ghost" aria-hidden="true">05</span>
+                    <span class="ability-no">05</span>
+                    <i class="fas fa-code-branch"></i>
+                    <h3>เชื่อมระบบสคริปต์ต่าง ๆ ให้ทำงานร่วมกันได้</h3>
+                </article>
+                <article class="ability reveal">
+                    <span class="ability-ghost" aria-hidden="true">06</span>
+                    <span class="ability-no">06</span>
+                    <i class="fas fa-tachometer-alt"></i>
+                    <h3>ปรับปรุงประสิทธิภาพเซิร์ฟเวอร์</h3>
+                </article>
             </div>
         </div>
     </section>
 
     <section id="skills" class="section">
         <div class="container">
-            <h2 class="section-title">สกิล</h2>
-            <div class="skills-grid">
-                <div class="skill-card glass">
-                    <i class="fab fa-html5"></i>
-                    <h3>HTML5</h3>
+            <header class="section-head reveal">
+                <span class="kicker">03 — Stack</span>
+                <h2 class="section-title">สกิล</h2>
+            </header>
+            <div class="skill-stage reveal">
+                <div class="skill-tabs" role="tablist" aria-label="สกิล">
+                    <button type="button" class="skill-tab is-on" role="tab" style="--skill:#e34f26" data-icon="fab fa-html5" data-name="HTML5" data-note="โครงหน้าเว็บ" data-color="#e34f26"><i class="fab fa-html5"></i><span>HTML5</span></button>
+                    <button type="button" class="skill-tab" role="tab" style="--skill:#5b8def" data-icon="fab fa-css3-alt" data-name="CSS3" data-note="เลย์เอาต์และแอนิเมชัน" data-color="#5b8def"><i class="fab fa-css3-alt"></i><span>CSS3</span></button>
+                    <button type="button" class="skill-tab" role="tab" style="--skill:#f7df1e" data-icon="fab fa-js" data-name="JavaScript" data-note="ลูกเล่นบนหน้าเว็บ" data-color="#f7df1e"><i class="fab fa-js"></i><span>JavaScript</span></button>
+                    <button type="button" class="skill-tab" role="tab" style="--skill:#5eead4" data-icon="fas fa-terminal" data-name="Lua" data-note="สคริปต์ระบบ ต่างๆเช่น FiveM" data-color="#5eead4"><i class="fas fa-terminal"></i><span>Lua</span></button>
+                    <button type="button" class="skill-tab" role="tab" style="--skill:#c4b5fd" data-icon="fab fa-php" data-name="PHP" data-note="งานเว็บหลังบ้าน" data-color="#c4b5fd"><i class="fab fa-php"></i><span>PHP</span></button>
+                    <button type="button" class="skill-tab" role="tab" style="--skill:#ffd43b" data-icon="fab fa-python" data-name="Python" data-note="สคริปต์และเครื่องมือ" data-color="#ffd43b"><i class="fab fa-python"></i><span>Python</span></button>
                 </div>
-                <div class="skill-card glass">
-                    <i class="fab fa-css3-alt"></i>
-                    <h3>CSS3</h3>
-                </div>
-                <div class="skill-card glass">
-                    <i class="fab fa-js"></i>
-                    <h3>JavaScript</h3>
-                </div>
-                <div class="skill-card glass">
-                    <i class="fas fa-terminal"></i>
-                    <h3>Lua</h3>
-                </div>
-                <div class="skill-card glass">
-                    <i class="fab fa-php"></i>
-                    <h3>PHP</h3>
-                </div>
-                <div class="skill-card glass">
-                    <i class="fab fa-python"></i>
-                    <h3>Python</h3>
+                <div class="skill-view" style="--skill:#e34f26">
+                    <div class="skill-face">
+                        <i class="fab fa-html5"></i>
+                        <h3>HTML5</h3>
+                        <p>โครงหน้าเว็บ</p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    </section>
-
-
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 Palm Developer. All rights reserved.</p>
+    <footer id="contact">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <p class="footer-mark">PALM.</p>
+                <p>FiveM Developer · พร้อมเรียนรู้งานใหม่</p>
+            </div>
             <div class="contact-info">
-                <a href="tel:0930147280"><i class="fas fa-phone-alt"></i> 0930147280</a>
-                <a href="mailto:palmmceuty@gmail.com"><i class="fas fa-envelope"></i> palmmceuty@gmail.com</a>
+                <span class="contact-line">
+                    <a href="tel:0930147280"><i class="fas fa-phone-alt"></i> 0930147280</a>
+                    <button type="button" class="copy-btn" data-copy="0930147280" aria-label="คัดลอกเบอร์โทร"><i class="fas fa-copy"></i></button>
+                </span>
+                <span class="contact-line">
+                    <a href="mailto:palmmceuty@gmail.com"><i class="fas fa-envelope"></i> palmmceuty@gmail.com</a>
+                    <button type="button" class="copy-btn" data-copy="palmmceuty@gmail.com" aria-label="คัดลอกอีเมล"><i class="fas fa-copy"></i></button>
+                </span>
             </div>
             <div class="social-links">
-                <a href="https://www.facebook.com/WittayaJumaoey" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-                <a href="https://www.instagram.com/wittayajumaoey_palmme/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/WittayaJumaoey" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/wittayajumaoey_palmme/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
             </div>
         </div>
+        <p class="copyright">&copy; 2026 Palm Developer. All rights reserved.</p>
     </footer>
-    
+
     <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
     <script src="script.js"></script>
 </body>
